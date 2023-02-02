@@ -25,9 +25,13 @@ pub(crate) mod default {
         feature = "sparkfun-promicro",
         feature = "sparkfun-promini-5v",
         feature = "trinket-pro",
-        feature = "nano168",
+        all(feature = "nano168", not(feature = "japanino")),
     ))]
     pub type DefaultClock = avr_hal_generic::clock::MHz16;
-    #[cfg(any(feature = "trinket", feature = "sparkfun-promini-3v3"))]
+    #[cfg(any(
+        feature = "trinket",
+        feature = "sparkfun-promini-3v3",
+        feature = "japanino"
+    ))]
     pub type DefaultClock = avr_hal_generic::clock::MHz8;
 }
